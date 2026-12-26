@@ -1,0 +1,27 @@
+:root { --ink:#14213d; --paper:#eef2f7; --card:#fff; --line:#c5cfdd; --bad:#b3202a; --good:#1c7a4b; --eve:#fdecee; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 960px; padding: 24px 16px; background: var(--paper); color: var(--ink); font: 16px/1.45 'PT Sans', system-ui, sans-serif; }
+h1 { font-size: 26px; margin: 0 0 4px; line-height: 1.2; }
+h2 { font-size: 17px; margin: 16px 0 4px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; border-bottom: 2px solid var(--ink); }
+nav button { border: 0; background: none; border-radius: 6px 6px 0 0; }
+nav button[aria-current="true"] { background: var(--ink); color: #fff; }
+section { background: var(--card); padding: 16px; }
+button, select { font: inherit; color: inherit; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); cursor: pointer; }
+button:focus-visible, select:focus-visible { outline: 3px solid #4c7bd9; outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+.primary { background: var(--ink); color: #fff; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+#weak[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: #fff; }
+#fix[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: #fff; }
+svg { display: block; width: 100%; height: auto; margin-top: 12px; }
+svg text { font: 13px 'PT Mono', monospace; fill: var(--ink); }
+svg .who { font: bold 16px 'PT Sans', sans-serif; }
+svg .bad { stroke: var(--bad); } svg text.bad { fill: var(--bad); stroke: none; }
+#note { min-height: 24px; font-weight: bold; }
+#verdict { padding: 10px 12px; border-left: 5px solid var(--line); }
+#verdict:empty { display: none; }
+#verdict.broken { border-color: var(--bad); background: var(--eve); }
+#verdict.safe { border-color: var(--good); background: #e8f5ee; }
+#eve { font-family: 'PT Mono', monospace; font-size: 14px; overflow-wrap: anywhere; }
+#eve:empty::before { content: "пока ничего"; }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Визуализатор уязвимостей криптографических протоколов</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Визуализатор уязвимостей криптографических протоколов</h1>
+  <p>Выберите атаку и проходите обмен по шагам: сначала уязвимый вариант, затем исправленный.</p>
+</header>
+<nav id="tabs"></nav>
+<main>
+  <section id="stage">
+    <div class="bar">
+      <div class="switch">
+        <button id="weak" aria-pressed="true"></button>
+        <button id="fix" aria-pressed="false"></button>
+      </div>
+      <div>
+        <button id="prev">Назад</button>
+        <button id="next" class="primary">Следующий шаг</button>
+        <button id="all">Показать всё</button>
+      </div>
+    </div>
+    <svg id="wire" role="img" aria-label="Диаграмма обмена сообщениями"></svg>
+    <p id="note" aria-live="polite"></p>
+    <p id="verdict"></p>
+    <h2>Что узнала Ева</h2>
+    <ul id="eve"></ul>
+  </section>
+  <section id="lab" hidden>
+    <p>Сколько значений нужно перебрать до первой коллизии, если SHA-256 усечь до n бит?</p>
+    <label>Длина хеша <select id="bits"><option>12</option><option selected>16</option><option>20</option></select> бит</label>
+    <button id="runLab" class="primary">Провести 200 опытов</button>
+    <p id="labOut"></p>
+    <svg id="hist" role="img" aria-label="Гистограмма опытов по десяти равновероятным интервалам"></svg>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
